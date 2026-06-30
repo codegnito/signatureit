@@ -3,3 +3,6 @@ node_modules/
 .dev.vars
 .DS_Store
 npm-debug.log*
+
+# Claude Code local settings
+.claude/
