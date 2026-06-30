@@ -1,0 +1,14 @@
+{
+  "name": "signatureit",
+  "version": "1.0.0",
+  "description": "Signature IT Solutions corporate website — static site for Cloudflare Pages",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public --project-name=signatureit",
+    "serve": "npx http-server public -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
