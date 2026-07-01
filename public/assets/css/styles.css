@@ -96,21 +96,20 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   box-shadow: 0 6px 18px rgba(34, 211, 238, .35);
 }
 .brand small { display: block; font-size: .68rem; color: var(--muted); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
-/* logo sits on a light chip so the dark/green logo stays legible on the dark UI */
+/* logo sits on a light chip so the dark logo stays legible on the dark UI —
+   same size on every page's header */
 .brand-logo {
-  height: 64px;
+  height: 80px;
   width: auto;
   background: #ffffff;
   border-radius: 12px;
-  padding: 8px 16px;
+  padding: 4px 22px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
 }
 .site-footer .brand-logo { height: 72px; }
-/* larger header logo on the home page only (scales wider proportionally) */
 .brand-logo--home { height: 80px; padding: 4px 22px; }
 @media (max-width: 760px) {
-  .brand-logo { height: 50px; padding: 6px 12px; }
-  .brand-logo--home { height: 52px; padding: 6px 14px; }
+  .brand-logo, .brand-logo--home { height: 52px; padding: 6px 14px; }
 }
 
 .nav-links {
@@ -312,9 +311,18 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   transition: transform .2s, border-color .2s, box-shadow .2s;
 }
 .card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(34, 211, 238, .4);
-  box-shadow: var(--shadow);
+  transform: translateY(-7px);
+  border-color: var(--accent);
+  background: linear-gradient(165deg, var(--surface-2), var(--surface));
+  box-shadow: 0 22px 55px rgba(0, 0, 0, .5),
+              0 0 0 1px var(--accent),
+              0 14px 42px rgba(34, 211, 238, .28);
+}
+.card:hover .icon {
+  background: var(--grad);
+  border-color: transparent;
+  color: #04121a;
+  box-shadow: 0 8px 22px rgba(34, 211, 238, .4);
 }
 .card .icon {
   width: 52px; height: 52px;
@@ -337,6 +345,14 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   border-radius: var(--radius);
   padding: 24px;
   box-shadow: var(--card-shadow);
+  transition: transform .2s, border-color .2s, box-shadow .2s, background .2s;
+}
+.prod:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, .5),
+              0 0 0 1px var(--accent),
+              0 14px 42px rgba(34, 211, 238, .28);
 }
 .prod h3 { display: flex; align-items: center; gap: 10px; font-size: 1.08rem; margin-bottom: 10px; }
 .prod h3 .ico { font-size: 1.3rem; }
@@ -376,9 +392,11 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   transition: transform .2s, border-color .2s, box-shadow .2s;
 }
 .logo-chip:hover {
-  transform: translateY(-4px);
-  border-color: rgba(34, 211, 238, .4);
-  box-shadow: var(--shadow);
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, .5),
+              0 0 0 1px var(--accent),
+              0 12px 34px rgba(34, 211, 238, .26);
 }
 .logo-chip img {
   max-height: 34px;
@@ -396,6 +414,74 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   transition: opacity .2s, color .2s;
 }
 .logo-chip:hover .logo-text { opacity: 1; color: var(--accent); }
+
+/* ---------- client logo wall (smaller, white chips) ---------- */
+.client-wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.client-chip {
+  flex: 0 1 160px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  padding: 12px 14px;
+  box-shadow: var(--card-shadow);
+  transition: transform .2s, box-shadow .2s;
+}
+.client-chip:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .45), 0 0 0 1px var(--accent);
+}
+.client-chip img {
+  max-height: 42px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.client-chip .more {
+  color: #55607a;
+  font-weight: 700;
+  font-size: .8rem;
+  text-align: center;
+}
+@media (max-width: 620px) { .client-chip { flex-basis: 40%; } }
+
+/* ---------- small logo tiles inside dark partner cards ---------- */
+.logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+.logo-tile {
+  background: #ffffff;
+  border-radius: 8px;
+  height: 40px;
+  padding: 6px 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--card-shadow);
+}
+.logo-tile img {
+  max-height: 24px;
+  max-width: 86px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+.logo-tile .tile-txt { color: #33403a; font-size: .82rem; font-weight: 800; }
+.logo-tile.text {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+}
+.logo-tile.text .tile-txt { color: var(--muted); font-weight: 700; }
 
 /* ---------- partners marquee ---------- */
 .partners {
